@@ -7,7 +7,7 @@ Summary: Implementation of the JPEG-2000 standard, Part 1
 Name:    jasper
 Group:   System Environment/Libraries
 Version: 1.900.1
-Release: 24%{?dist}
+Release: 26%{?dist}
 
 License: JasPer
 URL:     http://www.ece.uvic.ca/~frodo/jasper/
@@ -170,6 +170,12 @@ make check
 
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.900.1-26
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.900.1-25
+- Mass rebuild 2013-12-27
+
 * Mon Mar 25 2013 Jiri Popelka <jpopelka@redhat.com> - 1.900.1-24
 - added --force option to autoreconf (#925604)
 
