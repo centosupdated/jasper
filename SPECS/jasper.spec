@@ -7,7 +7,7 @@ Summary: Implementation of the JPEG-2000 standard, Part 1
 Name:    jasper
 Group:   System Environment/Libraries
 Version: 1.900.1
-Release: 26%{?dist}.2
+Release: 26%{?dist}.3
 
 License: JasPer
 URL:     http://www.ece.uvic.ca/~frodo/jasper/
@@ -35,6 +35,8 @@ Patch8: jasper-1.900.1-CVE-2011-4516-CVE-2011-4517-CERT-VU-887409.patch
 Patch9: jasper-CVE-2014-9029.patch
 Patch10: jasper-CVE-2014-8137.patch
 Patch11: jasper-CVE-2014-8138.patch
+Patch12: jasper-CVE-2014-8157.patch
+Patch13: jasper-CVE-2014-8158.patch
 
 # Issues found by static analysis of code
 Patch110: jasper-1.900.1-Coverity-BAD_SIZEOF.patch
@@ -100,6 +102,8 @@ Requires: %{name}-libs%{?_isa} = %{version}-%{release}
 %patch9 -p1 -b .CVE-2014-9029
 %patch10 -p1 -b .CVE-2014-8137
 %patch11 -p1 -b .CVE-2014-8138
+%patch12 -p1 -b .CVE-2014-8157
+%patch13 -p1 -b .CVE-2014-8158
 
 %patch110 -p1 -b .BAD_SIZEOF
 %patch111 -p1 -b .CHECKED_RETURN
@@ -177,6 +181,10 @@ make check
 
 
 %changelog
+* Mon Jan 19 2015 Jiri Popelka <jpopelka@redhat.com> - 1.900.1-26.3
+- CVE-2014-8157 - dec->numtiles off-by-one check in jpc_dec_process_sot() (#1183673)
+- CVE-2014-8158 - unrestricted stack memory use in jpc_qmfb.c (#1183681)
+
 * Fri Dec 12 2014 Jiri Popelka <jpopelka@redhat.com> - 1.900.1-26.2
 - CVE-2014-8137 - double-free in in jas_iccattrval_destroy (#1173568)
 - CVE-2014-8138 - heap overflow in jp2_decode (#1173568)
